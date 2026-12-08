@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Owner Dashboard | Brew & Bloom{% endblock %}
+{% block content %}
+<section class="page-intro compact">
+    <p class="eyebrow">BREW & BLOOM · OWNER AREA</p>
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, {{ session.get('user_name') }}. Here are all customer orders.</p>
+</section>
+<section class="content-width admin-content">
+    <div class="admin-stats">
+        <article class="admin-stat"><span>Total orders</span><strong>{{ stats.total_orders }}</strong></article>
+        <article class="admin-stat"><span>Total sales</span><strong>Rs. {{ "%.0f"|format(stats.total_sales) }}</strong></article>
+        <article class="admin-stat"><span>Customers who ordered</span><strong>{{ stats.customers }}</strong></article>
+    </div>
+
+    <div class="admin-heading">
+        <div><p class="eyebrow">ORDER MANAGEMENT</p><h2>All Customer Orders</h2></div>
+        <span class="muted">Newest orders first</span>
+    </div>
+
+    {% if orders %}
+        <div class="admin-orders">
+        {% for order in orders %}
+            <article class="admin-order-card">
+                <div class="admin-order-top">
+                    <div><span class="admin-order-number">Order #{{ order.order_id }}</span><p class="muted">{{ order.order_date }}</p></div>
+                    <span class="status">{{ order.status }}</span>
+                </div>
+                <div class="admin-customer-grid">
+                    <div><span class="admin-label">Customer</span><strong>{{ order.customer_name }}</strong><small>{{ order.customer_email }}</small></div>
+                    <div><span class="admin-label">Phone</span><strong>{{ order.phone }}</strong></div>
+                    <div><span class="admin-label">Delivery address</span><strong>{{ order.address }}</strong></div>
+                    <div><span class="admin-label">Order total</span><strong>Rs. {{ "%.0f"|format(order.total_amount) }}</strong></div>
+                </div>
+                <div class="admin-items">
+                    <span class="admin-label">Items ordered</span>
+                    {% for item in items_by_order.get(order.order_id, []) %}
+                        <span>{{ item.product_name }} × {{ item.quantity }} — Rs. {{ "%.0f"|format(item.unit_price * item.quantity) }}</span>
+                    {% else %}
+                        <span class="muted">No item details available.</span>
+                    {% endfor %}
+                </div>
+                <form class="admin-status-form" method="POST" action="{{ url_for('admin_update_order_status', order_id=order.order_id) }}">
+                    <label for="status-{{ order.order_id }}">Update order status</label>
+                    <select id="status-{{ order.order_id }}" name="status">
+                        {% for status in ['Pending', 'Confirmed', 'Preparing', 'Ready', 'Completed', 'Cancelled'] %}
+                            <option value="{{ status }}" {% if order.status == status %}selected{% endif %}>{{ status }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="small-button" type="submit">Save status</button>
+                </form>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><div class="empty-icon">☕</div><h2>No customer orders yet</h2><p>New orders will appear here after customers complete checkout.</p></div>
+    {% endif %}
+
+    <div class="admin-heading messages-heading">
+        <div><p class="eyebrow">CUSTOMER FEEDBACK</p><h2>Contact Messages</h2></div>
+        <span class="muted">Newest messages first · {{ messages|length }} total</span>
+    </div>
+
+    {% if messages %}
+        <div class="admin-messages">
+        {% for message in messages %}
+            <article class="admin-message-card">
+                <div class="admin-message-top">
+                    <div>
+                        <strong>{{ message.name }}</strong>
+                        <a href="mailto:{{ message.email }}">{{ message.email }}</a>
+                    </div>
+                    <time>{{ message.sent_at }}</time>
+                </div>
+                <p class="admin-message-body">{{ message.message }}</p>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><div class="empty-icon">✉</div><h2>No messages yet</h2><p>Messages sent through the Contact page will appear here.</p></div>
+    {% endif %}
+</section>
+{% endblock %}

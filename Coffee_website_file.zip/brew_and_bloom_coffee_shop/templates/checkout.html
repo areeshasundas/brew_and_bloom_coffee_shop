@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Checkout | Brew & Bloom{% endblock %}
+{% block content %}
+<section class="page-intro compact">
+    <p class="eyebrow">ONE LAST STEP</p>
+    <h1>Checkout</h1>
+</section>
+<section class="checkout-layout content-width">
+    <div class="form-card">
+        <h2>Delivery details</h2>
+        <form method="POST">
+            <label>Full name</label>
+            <input type="text" name="customer_name" value="{{ session.get('user_name', '') }}" required>
+            <label>Phone number</label>
+            <input type="tel" name="phone" required placeholder="03XX XXXXXXX">
+            <label>Delivery address</label>
+            <textarea name="address" rows="4" required placeholder="House number, street, area, city"></textarea>
+            <label>Payment method</label>
+            <div class="payment-note">Cash on Delivery (pay when your order arrives)</div>
+            <button class="button full" type="submit">Place my order</button>
+        </form>
+    </div>
+    <aside class="summary-card">
+        <h2>Order summary</h2>
+        {% for item in items %}
+        <div class="summary-line"><span>{{ item.product.product_name }} × {{ item.quantity }}</span><strong>Rs. {{ "%.0f"|format(item.subtotal) }}</strong></div>
+        {% endfor %}
+        <div class="summary-total"><span>Total</span><strong>Rs. {{ "%.0f"|format(total) }}</strong></div>
+    </aside>
+</section>
+{% endblock %}
