@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+<!-- MODULE 1 (Member 1) - Cart and checkout page -->
+{% block title %}Cart | Brew & Bloom{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">ALMOST THERE</p>
+    <h1>Your Cart</h1>
+</section>
+
+<section class="section">
+    {% if items %}
+    <table>
+        <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+        {% for item in items %}
+        <tr>
+            <td>
+                <img class="cart-picture" src="{{ url_for('shop.static', filename='images/' + item.product.image) }}" alt="">
+                {{ item.product.name }}
+            </td>
+            <td>Rs. {{ item.product.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>Rs. {{ item.subtotal }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('shop.remove_from_cart', product_id=item.product.id) }}">
+                    <button class="link-button" type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p class="cart-total">Total: Rs. {{ total }}</p>
+
+    <!-- Checkout form -->
+    <form class="form-card checkout-box" method="POST" action="{{ url_for('shop.checkout') }}">
+        <h2>Delivery details</h2>
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" required>
+        <label for="address">Delivery address</label>
+        <textarea id="address" name="address" rows="3" required></textarea>
+        <p>Payment: <strong>Cash on Delivery</strong></p>
+        <button class="button" type="submit">Place order</button>
+    </form>
+    {% else %}
+    <div class="empty-state">
+        <h2>Your cart is empty</h2>
+        <a class="button" href="{{ url_for('shop.menu') }}">Browse the menu</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+<!-- MODULE 1 (Member 1) - Customer's order history -->
+{% block title %}My Orders | Brew & Bloom{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">YOUR HISTORY</p>
+    <h1>My Orders</h1>
+</section>
+
+<section class="section">
+    {% if orders %}
+    <table>
+        <tr><th>Order</th><th>Date</th><th>Address</th><th>Total</th><th>Status</th></tr>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.order_date[:10] }}</td>
+            <td>{{ order.address }}</td>
+            <td>Rs. {{ order.total }}</td>
+            <td><span class="status">{{ order.status }}</span></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <h2>No orders yet</h2>
+        <a class="button" href="{{ url_for('shop.menu') }}">Order something delicious</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
