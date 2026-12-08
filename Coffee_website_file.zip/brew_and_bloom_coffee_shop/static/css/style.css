@@ -1,24 +1,34 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-    --espresso: #38251d;
-    --coffee: #79543d;
-    --caramel: #b98255;
-    --cream: #f7f1e8;
-    --paper: #fffdf9;
-    --muted: #85776d;
-    --line: #e9dfd2;
-    --green: #58735b;
+    /* COLOUR THEME: change these colours to change the whole website */
+    --espresso: #3b2320;     /* dark cocoa: text, buttons */
+    --coffee: #8a4f4b;       /* mocha rose: labels, links */
+    --caramel: #c0577a;      /* rose pink: highlights */
+    --cream: #fbeef0;        /* blush: section backgrounds */
+    --paper: #fffafa;        /* page background */
+    --muted: #8b7378;        /* soft grey-brown text */
+    --line: #f0dde1;         /* borders */
+    --green: #58735b;        /* success tick */
+    --header-bg: #fffafa;    /* top bar */
+    --nav-text: #6b4f52;     /* menu links */
+    --circle: #f4c9d3;       /* big circle on the home page */
+    --input-bg: #fffdfd;     /* form boxes */
+    --footer-bg: #3b2320;    /* bottom bar */
+    --footer-text: #f5dfe4;  /* bottom bar text */
+    --footer-muted: #d9b8c1; /* small text in dark areas */
+    --shadow: #3b232018;     /* card shadows */
+    --focus: #c0577a30;      /* glow around a selected box */
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--espresso); font-family: "DM Sans", Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
-.site-header { min-height: 76px; padding: 16px 6%; display: flex; align-items: center; justify-content: space-between; gap: 22px; background: #fffdf9; border-bottom: 1px solid var(--line); }
+.site-header { min-height: 76px; padding: 16px 6%; display: flex; align-items: center; justify-content: space-between; gap: 22px; background: var(--header-bg); border-bottom: 1px solid var(--line); }
 .brand { font-family: "Playfair Display", Georgia, serif; font-size: 25px; font-weight: 700; white-space: nowrap; }
 .brand em { color: var(--caramel); }
 .brand-icon { font-size: 24px; }
-.nav { display: flex; align-items: center; justify-content: flex-end; gap: 19px; flex-wrap: wrap; font-size: 13px; color: #5f5147; }
+.nav { display: flex; align-items: center; justify-content: flex-end; gap: 19px; flex-wrap: wrap; font-size: 13px; color: var(--nav-text); }
 .nav a:hover, .text-link:hover { color: var(--caramel); }
 .nav-button { padding: 10px 16px; background: var(--espresso); color: white !important; border-radius: 24px; }
 .welcome { color: var(--muted); }
@@ -32,7 +42,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
 .button:hover, .small-button:hover { background: var(--coffee); }
 .outline-button { background: transparent; border: 1px solid var(--coffee); color: var(--coffee); }
 .hero-art { min-height: 290px; display: grid; place-items: center; position: relative; }
-.coffee-circle { width: min(290px, 70vw); aspect-ratio: 1; border-radius: 50%; background: #dfc7ad; display: grid; place-items: center; box-shadow: 0 20px 50px #38251d20; }
+.coffee-circle { width: min(290px, 70vw); aspect-ratio: 1; border-radius: 50%; background: var(--circle); display: grid; place-items: center; box-shadow: 0 20px 50px var(--shadow); }
 .coffee-circle span { font-size: 130px; }
 .hero-note { position: absolute; bottom: 10px; right: 0; padding: 15px 20px; background: var(--paper); border-radius: 14px; color: var(--coffee); font-family: "Playfair Display", Georgia, serif; }
 .section { padding: 65px 8%; }
@@ -40,7 +50,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
 .section-heading h2, .page-intro h1 { font-size: clamp(32px, 4vw, 45px); margin: 8px 0; }
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 32px; }
 .product-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: white; transition: transform .2s, box-shadow .2s; }
-.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px #38251d12; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px var(--shadow); }
 .product-art { min-height: 145px; display: grid; place-items: center; background: var(--cream); font-size: 65px; }
 .product-info { padding: 19px; }
 .category { color: var(--caramel); text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
@@ -53,19 +63,19 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
 .text-link { font-weight: 700; color: var(--coffee); }
 .quote-band { padding: 45px 20px; text-align: center; background: var(--espresso); color: var(--cream); }
 .quote-band p { font-family: "Playfair Display", Georgia, serif; font-size: 29px; margin: 0 0 8px; }
-.quote-band span { color: #d5c1ad; font-size: 13px; }
+.quote-band span { color: var(--footer-muted); font-size: 13px; }
 .page-intro { padding: 55px 20px 30px; background: var(--cream); }
 .page-intro p:not(.eyebrow) { color: var(--muted); }
 .page-intro.compact { padding: 35px 20px 25px; }
 .content-width { width: min(1000px, 88%); margin: 35px auto 65px; }
 .form-section { padding: 35px 18px 65px; display: flex; justify-content: center; }
-.form-card, .summary-card { width: min(100%, 510px); padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 10px 30px #38251d08; }
+.form-card, .summary-card { width: min(100%, 510px); padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 10px 30px var(--shadow); }
 .form-card h1 { font-size: 34px; margin: 8px 0; }
 .form-card h2, .summary-card h2 { margin-top: 0; font-family: "Playfair Display", Georgia, serif; }
 .muted, .form-foot { color: var(--muted); font-size: 13px; }
 form label { display: block; margin: 16px 0 7px; font-size: 12px; font-weight: 700; color: var(--coffee); }
-input, textarea { width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 9px; outline: none; background: #fffefa; color: var(--espresso); }
-input:focus, textarea:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px #b9825520; }
+input, textarea { width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 9px; outline: none; background: var(--input-bg); color: var(--espresso); }
+input:focus, textarea:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px var(--focus); }
 textarea { resize: vertical; }
 .full { width: 100%; margin-top: 22px; }
 .form-foot { text-align: center; margin-top: 20px; }
@@ -101,8 +111,8 @@ textarea { resize: vertical; }
 .about-panel { display: grid; grid-template-columns: .6fr 1.4fr; align-items: center; gap: 35px; background: var(--cream); border-radius: 20px; padding: 35px; }
 .about-emoji { font-size: 110px; text-align: center; }
 .about-panel p { color: var(--muted); line-height: 1.8; }
-.footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 30px 7%; background: #2b1d17; color: #f7f1e8; }
-.footer p { color: #c9b9aa; font-size: 12px; }
+.footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 30px 7%; background: var(--footer-bg); color: var(--footer-text); }
+.footer p { color: var(--footer-muted); font-size: 12px; }
 .footer-brand { font-size: 21px; }
 @media (max-width: 850px) {
     .site-header { flex-direction: column; }
@@ -146,8 +156,8 @@ textarea { resize: vertical; }
 .admin-items > span:not(.admin-label) { color: var(--coffee); }
 .admin-status-form { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
 .admin-status-form label { margin: 0; }
-.admin-status-form select { min-width: 155px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: #fffefa; color: var(--espresso); }
-.admin-footer-link a { color: #e2cbb4; font-size: 12px; }
+.admin-status-form select { min-width: 155px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--input-bg); color: var(--espresso); }
+.admin-footer-link a { color: var(--footer-muted); font-size: 12px; }
 @media (max-width: 600px) {
     .admin-stats { grid-template-columns: 1fr; }
     .admin-heading { align-items: start; flex-direction: column; }
