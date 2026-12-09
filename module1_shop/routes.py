@@ -4,7 +4,6 @@ Made by  : Member 1 (write your name here)
 Features : - home page and coffee menu with pictures
            - customer sign up, log in and log out
            - shopping cart and checkout (Cash on Delivery)
-           - My Orders page
 Database : module1_shop/shop.db
 """
 from flask import Blueprint, render_template, request, redirect, url_for, session, flash
@@ -176,17 +175,4 @@ def checkout():
 
     session["cart"] = {}
     flash(f"Thank you! Order #{order_id} is placed. Please pay cash on delivery.")
-    return redirect(url_for("shop.my_orders"))
-
-
-@shop.route("/my-orders")
-def my_orders():
-    if "user_id" not in session:
-        return redirect(url_for("shop.account"))
-
-    db = get_db()
-    orders = db.execute(
-        "SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC", (session["user_id"],)
-    ).fetchall()
-    db.close()
-    return render_template("shop/my_orders.html", orders=orders)
+    return redirect(url_for("shop.home"))

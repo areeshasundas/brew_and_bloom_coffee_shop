@@ -18,9 +18,9 @@ moduleX_name/
 
 | Module | Folder | Member | Features | Database |
 |---|---|---|---|---|
-| 1. Shop & Orders | `module1_shop/` | Member 1 | Home page, menu with pictures, login / sign up, cart, checkout (Cash on Delivery), My Orders | `shop.db` |
-| 2. Reviews & Contact | `module2_reviews/` | Member 2 | Star ratings and reviews with the average rating, Contact page, owner's Messages page | `reviews.db` |
-| 3. Wishlist & Owner Dashboard | `module3_wishlist/` | Member 3 | Heart button to save drinks, My Wishlist page, owner dashboard with sales summary, most-loved drinks and order status | `wishlist.db` |
+| 1. Shop | `module1_shop/` | Member 1 | Home page, menu with pictures, login / sign up, cart and checkout (Cash on Delivery) | `shop.db` |
+| 2. Owner Admin & Order Tracking | `module2_admin/` | Member 2 | Owner dashboard (sales summary, best sellers, change order status), customers track orders on a progress bar, Contact page and owner's Messages page | `admin.db` |
+| 3. Reviews & Wishlist | `module3_favourites/` | Member 3 | Star ratings and reviews with the average rating, heart button to save drinks, My Wishlist page | `favourites.db` |
 
 Made together by the group: `app.py`, `templates/base.html`, `static/style.css`, `create_admin.py`.
 
@@ -28,9 +28,9 @@ Made together by the group: `app.py`, `templates/base.html`, `static/style.css`,
 1. `app.py` joins the modules with `app.register_blueprint(...)`.
 2. Module 1's login saves `user_id`, `user_name` and `is_admin` in the **session**.
    Modules 2 and 3 read the session to know who is logged in.
-3. Module 3 uses Module 1's functions `get_product()`, `get_all_orders()` and
-   `update_order_status()` to show drinks and orders.
-4. `templates/base.html` loads every module's CSS file and shows their links in the top menu.
+3. Module 2 uses Module 1's `get_orders()` and `update_order_status()` to show and change orders.
+4. Module 3 uses Module 1's `get_product()` to show the saved drinks.
+5. `templates/base.html` loads every module's CSS file and shows their links in the top menu.
 
 ## How to run
 1. Open this folder in VS Code and open the terminal.

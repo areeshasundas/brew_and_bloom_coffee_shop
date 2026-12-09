@@ -82,26 +82,33 @@ def get_all_products():
 
 
 def get_product(product_id):
-    """Find one product. Module 3 also uses this."""
+    """Find one product. Module 3 (Wishlist) also uses this."""
     db = get_db()
     product = db.execute("SELECT * FROM products WHERE id = ?", (product_id,)).fetchone()
     db.close()
     return product
 
 
-def get_all_orders():
-    """Every order with its items. Module 3 (Owner Dashboard) uses this."""
+# ---------- Functions that Module 2 (Owner Admin & Order Tracking) uses ----------
+
+def get_orders(user_id=None):
+    """Orders with their items: one customer's orders, or every order if no user_id is given."""
     db = get_db()
-    all_orders = []
-    for order in db.execute("SELECT * FROM orders ORDER BY id DESC").fetchall():
+    if user_id:
+        rows = db.execute("SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC", (user_id,)).fetchall()
+    else:
+        rows = db.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
+
+    orders = []
+    for order in rows:
         items = db.execute("SELECT * FROM order_items WHERE order_id = ?", (order["id"],)).fetchall()
-        all_orders.append({"order": order, "products": items})
+        orders.append({"order": order, "products": items})
     db.close()
-    return all_orders
+    return orders
 
 
 def update_order_status(order_id, status):
-    """Change an order's status. Module 3 (Owner Dashboard) uses this."""
+    """Change an order's status."""
     db = get_db()
     db.execute("UPDATE orders SET status = ? WHERE id = ?", (status, order_id))
     db.commit()
