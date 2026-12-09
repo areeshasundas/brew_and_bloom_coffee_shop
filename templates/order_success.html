@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed | Brew & Bloom{% endblock %}
+{% block content %}
+<section class="empty-state success-state">
+    <div class="success-icon">✓</div>
+    <p class="eyebrow">THANK YOU FOR YOUR ORDER</p>
+    <h1>Your coffee is on its way to being made!</h1>
+    <p>Your order number is <strong>#{{ order.order_id }}</strong>.</p>
+    <p>Total: <strong>Rs. {{ "%.0f"|format(order.total_amount) }}</strong></p>
+    <p>Status: <span class="status">{{ order.status }}</span></p>
+    <a class="button" href="{{ url_for('orders') }}">View my orders</a>
+</section>
+{% endblock %}

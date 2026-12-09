@@ -1,47 +1,87 @@
 # Brew & Bloom – Online Coffee Shop
 
-A first-semester ICT group project made with **Python (Flask)**, **HTML**, **CSS** and **SQLite**.
-Customers order coffee online and pay **Cash on Delivery**.
+A student ICT project built with HTML, CSS, Python Flask and SQLite.
 
-The website has **3 modules**, one for each group member.
-Every module is a folder with the same parts:
+## Features
+- Customer registration and login
+- Coffee menu loaded from SQLite
+- Shopping cart with quantity updates
+- Checkout and Cash on Delivery
+- Order confirmation and customer order history
+- Separate owner admin login and dashboard to view all customer orders
+- Admin order status management and sales/order summary
+- Admin dashboard section to read all customer contact messages (name, email, message and date)
+- Contact form
+- Password hashing and parameterized SQL queries
+- Admin-only dashboard protected by an admin account flag
 
-```
-moduleX_name/
-├── routes.py      Python: the pages and what they do
-├── database.py    Python: this module's own database
-├── templates/     HTML pages
-└── static/        CSS file (Module 1 also has the menu pictures)
-```
+## Requirements
+- Python 3.10 or newer
+- Visual Studio Code (recommended)
 
-## Who made what
+## Run the project
+1. Extract the ZIP file.
+2. Open the `brew_and_bloom_coffee_shop` folder in VS Code.
+3. Open the terminal in VS Code.
+4. Create a virtual environment (recommended):
+   - Windows: `py -m venv venv`
+   - Activate: `venv\Scripts\activate`
+5. Install packages:
+   - `py -m pip install -r requirements.txt`
+6. Start the website:
+   - `py app.py`
+7. Open `http://127.0.0.1:5000` in your browser.
+8. Register a customer account and test the website.
 
-| Module | Folder | Member | Features | Database |
-|---|---|---|---|---|
-| 1. Shop | `module1_shop/` | Member 1 | Home page, menu with pictures, login / sign up, cart and checkout (Cash on Delivery) | `shop.db` |
-| 2. Owner Admin & Order Tracking | `module2_admin/` | Member 2 | Owner dashboard (sales summary, best sellers, change order status), customers track orders on a progress bar, Contact page and owner's Messages page | `admin.db` |
-| 3. Reviews & Wishlist | `module3_favourites/` | Member 3 | Star ratings and reviews with the average rating, heart button to save drinks, My Wishlist page | `favourites.db` |
+## Set up the coffee shop owner account
+1. Open a second VS Code terminal in the project folder.
+2. Run `py create_admin.py` (Windows) or `python create_admin.py`.
+3. Enter the owner's name, email, and a password of at least 8 characters.
+4. Start the website with `py app.py`.
+5. Open `http://127.0.0.1:5000/admin/login` and sign in using the owner details.
+6. The owner dashboard shows every customer's orders, lets the owner update order status, and displays messages submitted through the Contact page under **Contact Messages**.
 
-Made together by the group: `app.py`, `templates/base.html`, `static/style.css`, `create_admin.py`.
+Only an account created/promoted by `create_admin.py` can access the admin dashboard. Normal customer registrations are not admins. Admin passwords are stored as secure password hashes, not plain text. The database initializer safely adds the admin permission column to an older existing database without deleting existing customers or orders.
 
-## How the modules are connected
-1. `app.py` joins the modules with `app.register_blueprint(...)`.
-2. Module 1's login saves `user_id`, `user_name` and `is_admin` in the **session**.
-   Modules 2 and 3 read the session to know who is logged in.
-3. Module 2 uses Module 1's `get_orders()` and `update_order_status()` to show and change orders.
-4. Module 3 uses Module 1's `get_product()` to show the saved drinks.
-5. `templates/base.html` loads every module's CSS file and shows their links in the top menu.
+The app creates a strong random Flask session secret in `.flask_secret_key` the first time it runs. Keep this file private and do not share it publicly. Debug mode is disabled by default. This is still a classroom project; add CSRF protection, HTTPS, and login rate limiting before any public deployment.
 
-## How to run
-1. Open this folder in VS Code and open the terminal.
-2. `py -m venv venv` and then `venv\Scripts\activate`
-3. `py -m pip install -r requirements.txt`
-4. Make the owner account (only once): `py create_admin.py`
-5. Start the website: `py app.py`
-6. Open `http://127.0.0.1:5000`
+The SQLite database `coffee_shop.db` is automatically created the first time the app starts.
+Sample menu products are inserted automatically.
 
-The databases are created automatically the first time the website starts.
-The owner logs in on the normal Login page and then sees **Dashboard** and **Messages** in the top menu.
+## Team modules
+The project has 3 modules. Each member made one module with its own Python, HTML, CSS and database.
 
-## Changing the colours
-All colours are at the top of `static/style.css`. Change them there and the whole website changes.
+| Module | Member | Files | Database |
+|---|---|---|---|
+| 1. Online Coffee Shop | Member 1 | `app.py`, `database.py`, `create_admin.py`, `templates/`, `static/css/style.css` | `coffee_shop.db` |
+| 2. AI Chatbot (Brew Bot) | Member 2 | `module2_chatbot/` | `module2_chatbot/chatbot.db` |
+| 3. Reviews & Wishlist | Member 3 | `module3_favourites/` | `module3_favourites/favourites.db` |
+
+### Module 1 – Online Coffee Shop (Member 1)
+Customer registration and login, the coffee menu, shopping cart, checkout with Cash on Delivery,
+order history, contact form, and the owner's admin dashboard.
+
+### Module 2 – AI Chatbot (Member 2)
+- A chat page where customers ask questions and Brew Bot answers.
+- It reads the real menu, so it knows every drink and price.
+- It recommends drinks (sweet, cold, strong, cheapest...).
+- It tells logged-in customers the status of their last order.
+- It answers questions about payment, delivery and opening hours.
+- Quick-question buttons, a Clear chat button, and a chat button on every page.
+- It is a rule-based chatbot: it finds key words in the question and picks the right answer.
+
+### Module 3 – Reviews & Wishlist (Member 3)
+- Customers rate the shop 1 to 5 stars and write a comment; everyone sees the average rating.
+- A heart button on every menu item saves the drink to the customer's wishlist.
+- The My Wishlist page shows saved drinks with an Add to cart button.
+
+### How the modules are connected
+- Modules 2 and 3 are Flask Blueprints. `app.py` connects them with `app.register_blueprint(...)`.
+- Both know who is logged in from the session that Module 1's login page creates.
+- Both read drinks (and the chatbot reads orders) from Module 1's `coffee_shop.db`.
+- `templates/base.html` loads each module's CSS file and shows their links in the top menu.
+
+## Important notes
+- The app uses Cash on Delivery as a demonstration payment method.
+- This is a classroom/demo project, not a production-ready store.
+- Before public deployment, configure `BREW_BLOOM_SECRET_KEY`, use HTTPS, add CSRF protection and login rate limiting, and review security settings.

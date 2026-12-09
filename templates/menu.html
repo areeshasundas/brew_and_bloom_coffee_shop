@@ -1,32 +1,30 @@
 {% extends "base.html" %}
-<!-- MODULE 1 (Member 1) - Menu page -->
 {% block title %}Menu | Brew & Bloom{% endblock %}
 {% block content %}
 <section class="page-intro">
     <p class="eyebrow">SOMETHING DELICIOUS IS WAITING</p>
-    <h1>Our Menu</h1>
+    <h1>Our Coffee Menu</h1>
     <p>Find your new favourite sip.</p>
 </section>
-
 <section class="section">
     <div class="product-grid">
         {% for product in products %}
         <article class="product-card">
-            <div class="product-picture">
-                <img src="{{ url_for('shop.static', filename='images/' + product.image) }}" alt="{{ product.name }}">
-            </div>
+            <div class="product-art">{{ product.image }}</div>
             <div class="product-info">
                 <span class="category">{{ product.category }}</span>
-                <h3>{{ product.name }}</h3>
+                <h3>{{ product.product_name }}</h3>
                 <p>{{ product.description }}</p>
                 <div class="product-bottom">
-                    <strong>Rs. {{ product.price }}</strong>
-                    <form method="POST" action="{{ url_for('shop.add_to_cart', product_id=product.id) }}">
+                    <strong>Rs. {{ "%.0f"|format(product.price) }}</strong>
+                    <form method="POST" action="{{ url_for('add_to_cart', product_id=product.product_id) }}">
                         <button class="small-button" type="submit">Add to cart</button>
                     </form>
                 </div>
             </div>
         </article>
+        {% else %}
+        <p>No products are available right now.</p>
         {% endfor %}
     </div>
 </section>
