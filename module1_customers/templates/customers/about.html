@@ -1,5 +1,7 @@
 {% extends "base.html" %}
+<!-- MODULE 1 (Member 1) - About page -->
 {% block title %}About | Brew & Bloom{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('customers.static', filename='customers.css') }}">{% endblock %}
 {% block content %}
 <section class="page-intro">
     <p class="eyebrow">OUR LITTLE COFFEE STORY</p>
@@ -11,7 +13,7 @@
     <div>
         <h2>Made with care, served with love.</h2>
         <p>Our student project brings the coffee shop experience online. Browse our menu, choose your favourites and place an order from the comfort of your home.</p>
-        <a class="button" href="{{ url_for('menu') }}">Explore the menu</a>
+        <a class="button" href="/menu">Explore the menu</a>
     </div>
 </section>
 {% endblock %}

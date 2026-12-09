@@ -1,4 +1,3 @@
-.flask_secret_key
 *.db
 venv/
 __pycache__/

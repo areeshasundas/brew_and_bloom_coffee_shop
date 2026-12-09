@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+<!-- MODULE 1 (Member 1) - Home page -->
+{% block styles %}<link rel="stylesheet" href="{{ url_for('customers.static', filename='customers.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">YOUR DAILY DOSE OF HAPPINESS</p>
+        <h1>Good days start<br>with great coffee.</h1>
+        <p>Slow down, sip something lovely, and make a little moment for yourself.</p>
+        <a class="button" href="/menu">Explore our menu</a>
+    </div>
+    <div class="hero-art">
+        <div class="coffee-circle"><span>☕</span></div>
+        <div class="hero-note">Freshly brewed<br>just for you ✦</div>
+    </div>
+</section>
+
+<section class="quote-band">
+    <p>“Life happens. Coffee helps.”</p>
+    <span>Your happy place, one cup at a time.</span>
+</section>
+{% endblock %}
